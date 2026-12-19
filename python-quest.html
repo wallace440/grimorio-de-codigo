@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Python Quest – Aprenda Programando</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 560px;
+      margin: 40px auto;
+      padding: 0 16px;
+      line-height: 1.5;
+    }
+    .hidden {
+      display: none;
+    }
+    input, button {
+      padding: 8px 12px;
+      margin-top: 8px;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>🐍 Python Quest</h1>
+  <p>Aprenda Python jogando e vencendo desafios!</p>
+
+  <section id="fase1">
+    <h2>Fase 1 – O Despertar</h2>
+    <p>Use o comando correto para mostrar a mensagem <strong>Olá, mundo!</strong></p>
+    <p>Dica: use print()</p>
+    <input id="resposta1" type="text" placeholder='print("Olá, mundo!")'>
+    <button onclick="verificarFase1()">Atacar!</button>
+  </section>
+
+  <section id="fase2" class="hidden">
+    <h2>Fase 2 – Habilidade Básica</h2>
+    <p>Crie uma variável chamada <strong>vida</strong> com valor <strong>100</strong></p>
+    <input id="resposta2" type="text" placeholder="vida = 100">
+    <button onclick="verificarFase2()">Usar habilidade</button>
+  </section>
+
+  <section id="chefao" class="hidden">
+    <h2>👹 Chefão – Guardião do IF</h2>
+    <p>Para derrotar o chefão, crie uma condição que verifique se <strong>vida &gt; 0</strong></p>
+    <input id="resposta3" type="text" placeholder="if vida > 0:">
+    <button onclick="verificarChefao()">Golpe Final</button>
+  </section>
+
+  <section id="vitoria" class="hidden">
+    <h2>🎉 Vitória!</h2>
+    <p>Parabéns! Você venceu o chefão e aprendeu conceitos básicos de Python!</p>
+    <p>Continue treinando para desbloquear novas fases 🔓</p>
+  </section>
+
+  <footer>
+    <p>Python Quest © 2025 – Aprenda jogando</p>
+  </footer>
+
+  <script>
+ function verificarFase1() {
+  const r = document.getElementById('resposta1').value
+    .trim()
+    .replace(/'/g, '"')
+    .replace(/^print\s*\(\s*/, 'print(')
+    .replace(/\s*\)$/, ')')
+    .toLowerCase();
+
+  if (r === 'print("olá, mundo!")' || r === 'print("olá, mundo")') {
+    alert('Ataque bem-sucedido!');
+    document.getElementById('fase1').classList.add('hidden');
+    document.getElementById('fase2').classList.remove('hidden');
+  } else {
+    alert('Comando errado! O inimigo resistiu 😢');
+  }
+}
+
+
+    function verificarFase2() {
+      const r = document.getElementById('resposta2').value.replace(/\s+/g, '');
+      if (r === 'vida=100') {
+        alert('Habilidade desbloqueada!');
+        document.getElementById('fase2').classList.add('hidden');
+        document.getElementById('chefao').classList.remove('hidden');
+      } else {
+        alert('Código incorreto!');
+      }
+    }
+
+    function verificarChefao() {
+      const r = document.getElementById('resposta3').value.replace(/\s+/g, '');
+      if (r === 'ifvida>0:' || r === 'if(vida>0):') {
+        alert('Chefão derrotado! 💥');
+        document.getElementById('chefao').classList.add('hidden');
+        document.getElementById('vitoria').classList.remove('hidden');
+      } else {
+        alert('O chefão bloqueou seu ataque!');
+      }
+    }
+  </script>
+</body>
+</html>
